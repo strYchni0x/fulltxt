@@ -1,5 +1,7 @@
 package me.fulltxt.app.ui.search
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -44,11 +46,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -77,6 +82,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.launch
+import me.fulltxt.app.data.open.OpenableFile
 import me.fulltxt.app.domain.model.CloudFile
 import me.fulltxt.app.domain.model.CloudProvider
 import me.fulltxt.app.domain.model.DateFilter
@@ -96,8 +103,10 @@ fun SearchScreen(
     val recentSearches by viewModel.recentSearches.collectAsState()
     val connectedProviders by viewModel.connectedProviders.collectAsState()
     val fileTypeIcons by viewModel.fileTypeIcons.collectAsState()
+    val openingFile by viewModel.openingFile.collectAsState()
     val focusManager = LocalFocusManager.current
     val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
     var showFilterSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -110,6 +119,18 @@ fun SearchScreen(
                 )
             }
         }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.openContent.collect { file ->
+            if (!viewInApp(context, file)) {
+                launch { snackbarHostState.showSnackbar("Keine App installiert, die diesen Dateityp öffnen kann") }
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.errorMessage.collect { launch { snackbarHostState.showSnackbar(it) } }
     }
 
     // Verbundene Konten beim Fortsetzen erneut prüfen, damit der Leerzustand-Hinweis direkt
@@ -136,6 +157,7 @@ fun SearchScreen(
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {},
@@ -186,6 +208,14 @@ fun SearchScreen(
                         Icon(Icons.Default.FilterList, contentDescription = "Filtern")
                     }
                 }
+            }
+
+            if (openingFile) {
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                )
             }
 
             if (connectedProviders.isEmpty()) {
@@ -280,6 +310,28 @@ fun SearchScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Übergibt [file] mit Leserecht an eine Anzeige-App. Gibt false zurück, wenn keine App den Typ öffnen
+ * kann. Für Textformate wie Markdown, die kaum eine App eigens anmeldet, wird zusätzlich text/plain
+ * versucht.
+ */
+private fun viewInApp(context: Context, file: OpenableFile): Boolean {
+    val types = if (file.mimeType.startsWith("text/")) listOf(file.mimeType, "text/plain")
+    else listOf(file.mimeType)
+    return types.distinct().any { type ->
+        try {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(file.uri, type)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
         }
     }
 }

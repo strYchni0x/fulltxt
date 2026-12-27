@@ -33,6 +33,7 @@ import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import me.fulltxt.app.data.cloud.googledrive.GoogleAuthManager
 import me.fulltxt.app.data.cloud.onedrive.MsalAuthManager
+import me.fulltxt.app.data.open.FileOpener
 import me.fulltxt.app.data.preferences.AppPreferences
 import me.fulltxt.app.data.preferences.ThemeMode
 import me.fulltxt.app.ui.search.SearchScreen
@@ -48,6 +49,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var msalAuthManager: MsalAuthManager
     @Inject lateinit var googleAuthManager: GoogleAuthManager
     @Inject lateinit var appPreferences: AppPreferences
+    @Inject lateinit var fileOpener: FileOpener
 
     private val googleSignInLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -65,6 +67,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         googleAuthManager.setSignInLauncher(googleSignInLauncher)
         enableEdgeToEdge()
+        // Nur bei einem frischen Start: Nach einem Prozess-Ende im Hintergrund kann die Datei noch in
+        // der Anzeige-App offen sein, aus der der Benutzer gerade zurückkehrt.
+        if (savedInstanceState == null) fileOpener.clearOpenedFiles()
         maybeRequestNotificationPermission()
 
         val powerManager = getSystemService(PowerManager::class.java)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only files downloaded for opening (FileOpener) may be shared, nothing else from the cache. -->
+<paths>
+    <cache-path
+        name="open"
+        path="open/" />
+</paths>

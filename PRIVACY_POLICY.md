@@ -1,6 +1,6 @@
 # Privacy Policy – FULLTXT
 
-**Last updated:** May 2026  
+**Last updated:** December 2026  
 **Controller:** Florian Willnat · florian@willnat.org
 
 ---
@@ -39,6 +39,8 @@ The index is stored in an SQLite database on the device and **never leaves the d
 ### 2.3 Temporary Files
 
 For text extraction, files are temporarily downloaded to the device's internal cache (`cacheDir`). Temporary files are deleted immediately after text extraction completes.
+
+When you open a search result from Nextcloud, ownCloud, MagentaCloud, Strato HiDrive or Yandex Disk, the app downloads that single file into its private cache and hands it, read-only, to the app you view it with. The copy is deleted as soon as you open the next such file or restart FULLTXT. The viewer app's own privacy policy applies to its processing.
 
 ### 2.4 Notifications
 

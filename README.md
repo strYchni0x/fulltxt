@@ -136,7 +136,7 @@ Connected accounts and the per-provider connect buttons live on their own page, 
 |---|---|
 | Index storage | Encrypted at rest with SQLCipher (AES-256) in the app's private internal storage; the key is generated on-device and kept in the Android Keystore |
 | Index backups | Encrypted with a user-chosen passphrase (AES-256-GCM, PBKDF2) so the exported file is unreadable outside the app |
-| Downloaded files | Deleted immediately after text extraction; never stored permanently |
+| Downloaded files | Deleted immediately after text extraction; WebDAV files opened for viewing stay in the private cache until the next file is opened or the app is restarted |
 | OAuth tokens | Stored in Android `EncryptedSharedPreferences` |
 | Telemetry | None — no analytics, no crash reporting, no third-party SDKs |
 | Cloud sync of index | Not implemented; the index stays on-device |

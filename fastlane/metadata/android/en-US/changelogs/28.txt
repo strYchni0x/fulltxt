@@ -1,0 +1,4 @@
+New in 1.4.0:
+• Files from Nextcloud, ownCloud, MagentaCloud, Strato HiDrive and Yandex Disk now open directly in a matching app instead of the browser
+• Results from local folders can be opened directly, too
+• Error messages when opening a file are now shown

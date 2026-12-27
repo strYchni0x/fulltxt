@@ -136,7 +136,7 @@ Verbundene Konten und die Verbinden-Buttons je Anbieter liegen auf einer eigenen
 |---|---|
 | Index-Speicherung | Verschlüsselt gespeichert mit SQLCipher (AES-256) im privaten internen App-Speicher; der Schlüssel wird auf dem Gerät erzeugt und im Android Keystore verwahrt |
 | Index-Backups | Mit einem selbst gewählten Passwort verschlüsselt (AES-256-GCM, PBKDF2) — die exportierte Datei ist außerhalb der App nicht lesbar |
-| Heruntergeladene Dateien | Werden sofort nach der Textextraktion gelöscht; keine dauerhafte Speicherung |
+| Heruntergeladene Dateien | Werden sofort nach der Textextraktion gelöscht; zum Ansehen geöffnete WebDAV-Dateien bleiben bis zum nächsten Öffnen oder App-Start im privaten Cache |
 | OAuth-Token | Gespeichert in Android `EncryptedSharedPreferences` |
 | Telemetrie | Keine — kein Analytics, kein Crash-Reporting, keine Drittanbieter-SDKs |
 | Cloud-Sync des Index | Nicht implementiert; der Index verbleibt auf dem Gerät |

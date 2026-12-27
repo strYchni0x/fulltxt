@@ -5,6 +5,16 @@ Alle nennenswerten Änderungen an FullTXT werden in dieser Datei dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.4.0] – 2026-12-27
+
+### Neu
+- **Dateien aus WebDAV-Speichern öffnen sich direkt in der passenden App.** Bisher landete man bei Nextcloud, ownCloud und MagentaCloud nur auf der Ordnerseite im Browser, bei Strato HiDrive und Yandex Disk ging es gar nicht. Die Datei wird dafür in den privaten Cache geladen und mit reinem Leserecht übergeben; die Kopie wird beim nächsten Öffnen oder App-Start gelöscht.
+- **Treffer aus lokalen Ordnern lassen sich öffnen.**
+- **Variante für den Aptoide-Store** mit eigener Paket-ID (`me.fulltxt.app.aptoide`).
+
+### Behoben
+- Fehlermeldungen beim Öffnen einer Datei wurden nie angezeigt.
+
 ## [1.3.3] – 2026-06-30
 
 ### Verbessert

@@ -1,0 +1,12 @@
+<de-DE>
+Neu in 1.4.0:
+• Dateien aus Nextcloud, ownCloud, MagentaCloud, Strato HiDrive und Yandex Disk öffnen sich jetzt direkt in der passenden App statt im Browser
+• Treffer aus lokalen Ordnern lassen sich ebenfalls direkt öffnen
+• Fehlermeldungen beim Öffnen werden jetzt angezeigt
+</de-DE>
+<en-US>
+New in 1.4.0:
+• Files from Nextcloud, ownCloud, MagentaCloud, Strato HiDrive and Yandex Disk now open directly in a matching app instead of the browser
+• Results from local folders can be opened directly, too
+• Error messages when opening a file are now shown
+</en-US>

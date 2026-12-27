@@ -3,6 +3,8 @@ package me.fulltxt.app.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import me.fulltxt.app.data.cloud.dropbox.DropboxConnector
+import me.fulltxt.app.data.open.FileOpener
+import me.fulltxt.app.data.open.OpenableFile
 import me.fulltxt.app.data.preferences.AppPreferences
 import me.fulltxt.app.data.repository.IndexRepository
 import me.fulltxt.app.domain.model.CloudFile
@@ -11,6 +13,7 @@ import me.fulltxt.app.domain.model.SearchFilter
 import me.fulltxt.app.domain.model.SearchResult
 import me.fulltxt.app.domain.usecase.SearchFilesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +33,7 @@ import javax.inject.Inject
 class SearchViewModel @Inject constructor(
     private val searchFilesUseCase: SearchFilesUseCase,
     private val dropboxConnector: DropboxConnector,
+    private val fileOpener: FileOpener,
     private val appPreferences: AppPreferences,
     private val indexRepository: IndexRepository
 ) : ViewModel() {
@@ -55,6 +59,9 @@ class SearchViewModel @Inject constructor(
 
     private val _openUrl = MutableSharedFlow<String>()
     val openUrl = _openUrl.asSharedFlow()
+
+    private val _openContent = MutableSharedFlow<OpenableFile>()
+    val openContent = _openContent.asSharedFlow()
 
     private val _errorMessage = MutableSharedFlow<String>()
     val errorMessage = _errorMessage.asSharedFlow()
@@ -103,6 +110,8 @@ class SearchViewModel @Inject constructor(
     }
 
     fun openFile(file: CloudFile) {
+        // Mehrfaches Antippen während eines laufenden Downloads ignorieren.
+        if (_openingFile.value) return
         viewModelScope.launch {
             when (file.cloudProvider) {
                 CloudProvider.DROPBOX -> {
@@ -122,7 +131,35 @@ class SearchViewModel @Inject constructor(
                     val url = file.webUrl ?: "https://drive.google.com/open?id=${file.fileId}"
                     _openUrl.emit(url)
                 }
-                else -> {
+                CloudProvider.NEXTCLOUD,
+                CloudProvider.OWNCLOUD,
+                CloudProvider.MAGENTA_CLOUD,
+                CloudProvider.STRATO_HIDRIVE,
+                CloudProvider.YANDEX_DISK -> {
+                    _openingFile.value = true
+                    try {
+                        _openContent.emit(fileOpener.download(file))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // Die webUrl zeigt bei WebDAV-Anbietern nur auf den Ordner, nicht auf die Datei.
+                        val folderUrl = file.webUrl
+                        if (folderUrl != null) _openUrl.emit(folderUrl)
+                        else _errorMessage.emit("Datei konnte nicht heruntergeladen werden")
+                    } finally {
+                        _openingFile.value = false
+                    }
+                }
+                CloudProvider.LOCAL -> {
+                    try {
+                        _openContent.emit(fileOpener.openLocal(file))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        _errorMessage.emit("Datei nicht gefunden. Bitte den Ordner neu indexieren.")
+                    }
+                }
+                CloudProvider.ONE_DRIVE -> {
                     val url = file.webUrl
                     if (url != null) _openUrl.emit(url)
                     else _errorMessage.emit("Keine URL für diese Datei verfügbar")

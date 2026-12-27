@@ -1,6 +1,6 @@
 # Datenschutzerklärung – FULLTXT
 
-**Stand:** Mai 2026  
+**Stand:** Dezember 2026  
 **Verantwortlicher:** Florian Willnat · florian@willnat.org
 
 ---
@@ -39,6 +39,8 @@ Der Index wird in einer SQLite-Datenbank auf dem Gerät gespeichert und **verlä
 ### 2.3 Temporäre Dateien
 
 Zur Textextraktion werden Dateien vorübergehend in den internen Cache des Geräts heruntergeladen (`cacheDir`). Die temporären Dateien werden unmittelbar nach der Textextraktion gelöscht.
+
+Öffnest du ein Suchergebnis von Nextcloud, ownCloud, MagentaCloud, Strato HiDrive oder Yandex Disk, lädt die App diese eine Datei in ihren privaten Cache und übergibt sie mit Leserecht an die App, mit der du sie ansiehst. Die Kopie wird gelöscht, sobald du die nächste solche Datei öffnest oder FULLTXT neu startest. Für die Verarbeitung in der Anzeige-App gelten deren Datenschutzbestimmungen.
 
 ### 2.4 Benachrichtigungen
 
