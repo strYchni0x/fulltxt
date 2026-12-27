@@ -64,6 +64,14 @@ android {
             // applicationId stays "me.fulltxt.app"
             buildConfigField("boolean", "DRIVE_ENABLED", "false")
         }
+        // aptoide: public build for the Aptoide store, WITHOUT Google Drive. Own applicationId
+        // because the APK is signed with the upload key (Aptoide has no Play App Signing), so
+        // it cannot update a Play install. MSAL redirect hash: see src/aptoide/res/raw.
+        create("aptoide") {
+            dimension = "edition"
+            applicationIdSuffix = ".aptoide"
+            buildConfigField("boolean", "DRIVE_ENABLED", "false")
+        }
         create("dev") {
             dimension = "edition"
             applicationIdSuffix = ".dev"
