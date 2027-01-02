@@ -8,6 +8,26 @@ FullTXT indexiert Dateien aus verbundenen Cloud-Accounts und ermöglicht die Suc
 
 ---
 
+## Installation
+
+[<img src="docs/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/strYchni0x/fulltxt)
+
+- **[Google Play](https://play.google.com/store/apps/details?id=me.fulltxt.app):** Installation und Updates wie bei jeder anderen App.
+- **[Obtainium](https://github.com/ImranR98/Obtainium) (ohne Google Play, mit Updates):** Auf dem Smartphone auf das Badge tippen oder in Obtainium `https://github.com/strYchni0x/fulltxt` als App hinzufügen.
+- **Direkter Download:** [FullTXT-Android.apk](https://github.com/strYchni0x/fulltxt/releases/latest/download/FullTXT-Android.apk) aus dem [neuesten Release](https://github.com/strYchni0x/fulltxt/releases/latest). Android fragt einmalig, ob der Browser Apps installieren darf. Updates musst du selbst einspielen.
+
+Benötigt Android 8.0 oder neuer. Google Drive ist in den veröffentlichten Versionen nicht enthalten.
+
+**Google Play oder GitHub?** Beide haben dieselben Funktionen. Es sind aber getrennte Apps (`me.fulltxt.app` bei Google Play, `me.fulltxt.android` bei GitHub), weil Google die Play-Version mit einem eigenen Schlüssel signiert. Keine kann die andere aktualisieren. Zum Wechseln in den Einstellungen der alten App ein Index-Backup exportieren, es in der neuen importieren und die Konten neu verbinden.
+
+**Signatur der GitHub-APK prüfen** (`apksigner verify --print-certs FullTXT-Android.apk`), SHA-256 des Zertifikats:
+
+```
+e6a45e0cb17735e8c308abf65b5ddc7adae76b1608e90cd098083f5466f771d9
+```
+
+---
+
 ## Funktionen
 
 - **Volltextsuche** über alle verbundenen Cloud-Anbieter gleichzeitig
@@ -219,14 +239,14 @@ Verbundene Konten und die Verbinden-Buttons je Anbieter liegen auf einer eigenen
 
 1. Projekt in der [Google Cloud Console](https://console.cloud.google.com/) anlegen
 2. **Google Drive API** aktivieren
-3. **OAuth-2.0-Client-ID** (Android-App) erstellen: Paketname `me.fulltxt.app` und SHA-1-Fingerprint des Debug-Keystores eintragen
+3. **OAuth-2.0-Client-ID** (Android-App) erstellen: Paketname `me.fulltxt.app.dev` und SHA-1-Fingerprint des Debug-Keystores eintragen
 4. Test-Accounts unter OAuth-Zustimmungsbildschirm → Testnutzer hinzufügen
 
 ### OneDrive / MSAL einrichten
 
 1. Anwendung im [Azure-Portal](https://portal.azure.com/) → App-Registrierungen anlegen
-2. Android-Redirect-URI hinzufügen: `msauth://me.fulltxt.app/<base64-sha1-des-keystores>` (Azure speichert sie URL-kodiert)
-3. Die **Anwendungs-ID (Client-ID)** in `app/src/main/res/raw/msal_config.json` eintragen
+2. Android-Redirect-URI hinzufügen: `msauth://<paketname>/<base64-sha1-des-keystores>` (Azure speichert sie URL-kodiert)
+3. Die **Anwendungs-ID (Client-ID)** in `app/src/<variante>/res/raw/msal_config.json` eintragen
 
 ### Dropbox einrichten
 
@@ -239,10 +259,10 @@ Verbundene Konten und die Verbinden-Buttons je Anbieter liegen auf einer eigenen
 
 ```bash
 # Auf verbundenem Gerät installieren (Windows)
-.\gradlew.bat installDebug
+.\gradlew.bat installDevDebug
 
 # Auf verbundenem Gerät installieren (macOS / Linux)
-./gradlew installDebug
+./gradlew installDevDebug
 ```
 
 > **Hinweis:** Falls Gradle das JDK nicht findet, `JAVA_HOME` auf das in Android Studio enthaltene JDK setzen (z. B. `$env:JAVA_HOME = "Pfad\zu\AndroidStudio\jbr"` unter Windows bzw. `export JAVA_HOME="Pfad/zu/AndroidStudio/jbr"` unter macOS/Linux).
@@ -268,10 +288,12 @@ Verbundene Konten und die Verbinden-Buttons je Anbieter liegen auf einer eigenen
 | 🔜 | Mehrere Accounts pro Anbieter |
 | ✅ | OpenDocument-Formate (`.odt`, `.ods`, `.odp`) |
 | ✅ | Index-Export / Backup |
-| 🔜 | Play-Store-Veröffentlichung |
+| ✅ | Veröffentlichung über Google Play, GitHub und Obtainium |
 
 ---
 
 ## Lizenz
 
-Noch festzulegen
+Copyright © 2026 Florian Willnat
+
+FullTXT ist freie Software unter der [GNU General Public License](LICENSE), Version 3 oder (nach deiner Wahl) jeder späteren Version. Es gibt KEINERLEI GARANTIE. Die zusätzliche Erlaubnis nach Abschnitt 7 steht im [englischen README](README.md#license).

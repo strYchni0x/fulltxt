@@ -8,6 +8,26 @@ FullTXT indexes files from connected cloud accounts and lets you search their co
 
 ---
 
+## Installation
+
+[<img src="docs/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/strYchni0x/fulltxt)
+
+- **[Google Play](https://play.google.com/store/apps/details?id=me.fulltxt.app):** installs and updates like any other app.
+- **[Obtainium](https://github.com/ImranR98/Obtainium) (without Google Play, with updates):** tap the badge on your phone, or add `https://github.com/strYchni0x/fulltxt` as an app in Obtainium.
+- **Direct download:** [FullTXT-Android.apk](https://github.com/strYchni0x/fulltxt/releases/latest/download/FullTXT-Android.apk) from the [latest release](https://github.com/strYchni0x/fulltxt/releases/latest). Android asks once to allow installs from your browser. You have to install updates yourself.
+
+Requires Android 8.0 or newer. Google Drive is not available in the published versions.
+
+**Google Play or GitHub?** Both have the same features. They are separate apps, though (`me.fulltxt.app` on Google Play, `me.fulltxt.android` on GitHub), because Google signs the Play version with its own key. Neither can update the other. To switch, export an index backup in the settings of the old app, import it in the new one and reconnect your accounts.
+
+**Verify the signature** of the GitHub APK (`apksigner verify --print-certs FullTXT-Android.apk`), SHA-256 of the certificate:
+
+```
+e6a45e0cb17735e8c308abf65b5ddc7adae76b1608e90cd098083f5466f771d9
+```
+
+---
+
 ## Features
 
 - **Full-text search** across all connected cloud providers simultaneously
@@ -219,14 +239,14 @@ Connected accounts and the per-provider connect buttons live on their own page, 
 
 1. Create a project in [Google Cloud Console](https://console.cloud.google.com/)
 2. Enable the **Google Drive API**
-3. Create an **OAuth 2.0 client ID** (Android app), enter the package name `me.fulltxt.app` and the SHA-1 fingerprint of your debug keystore
+3. Create an **OAuth 2.0 client ID** (Android app), enter the package name `me.fulltxt.app.dev` and the SHA-1 fingerprint of your debug keystore
 4. Add your test account(s) to the OAuth consent screen → Test users
 
 ### OneDrive / MSAL setup
 
 1. Register an application in [Azure Portal](https://portal.azure.com/) → App registrations
-2. Add an Android redirect URI: `msauth://me.fulltxt.app/<base64-sha1-of-your-keystore>` (Azure stores it URL-encoded automatically)
-3. Copy the **Application (client) ID** into `app/src/main/res/raw/msal_config.json`
+2. Add an Android redirect URI: `msauth://<package-name>/<base64-sha1-of-your-keystore>` (Azure stores it URL-encoded automatically)
+3. Copy the **Application (client) ID** into `app/src/<variant>/res/raw/msal_config.json`
 
 ### Dropbox setup
 
@@ -239,10 +259,10 @@ Connected accounts and the per-provider connect buttons live on their own page, 
 
 ```bash
 # Install on connected device (Windows)
-.\gradlew.bat installDebug
+.\gradlew.bat installDevDebug
 
 # Install on connected device (macOS / Linux)
-./gradlew installDebug
+./gradlew installDevDebug
 ```
 
 > **Note:** If Gradle cannot find the JDK, set `JAVA_HOME` to the JDK bundled with Android Studio (e.g. `$env:JAVA_HOME = "path\to\AndroidStudio\jbr"` on Windows or `export JAVA_HOME="path/to/AndroidStudio/jbr"` on macOS/Linux).
@@ -268,7 +288,7 @@ Connected accounts and the per-provider connect buttons live on their own page, 
 | 🔜 | Multiple accounts per provider |
 | ✅ | OpenDocument format support (`.odt`, `.ods`, `.odp`) |
 | ✅ | Index export / backup |
-| 🔜 | Play Store release |
+| ✅ | Releases via Google Play, GitHub and Obtainium |
 
 ---
 

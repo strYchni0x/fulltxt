@@ -20,8 +20,8 @@ android {
         applicationId = "me.fulltxt.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "1.4.0"
+        versionCode = 29
+        versionName = "1.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -51,10 +51,12 @@ android {
         }
     }
 
-    // Two editions that differ in whether Google Drive is offered.
-    // - playstore: public build WITHOUT Google Drive. drive.readonly is a restricted scope
-    //   that would require OAuth verification + a yearly CASA assessment, and drive.file only
-    //   exposes individually picked files (no folder indexing), so Drive is left out entirely.
+    // Editions differ in distribution and in whether Google Drive is offered.
+    // - playstore: public build for Google Play, WITHOUT Google Drive.
+    //   drive.readonly is a restricted scope that would require OAuth verification + a yearly
+    //   CASA assessment, and drive.file only exposes individually picked files (no folder
+    //   indexing), so Drive is left out entirely.
+    // - github: the same public build as an APK for GitHub releases and Obtainium.
     // - dev: private build WITH Google Drive (drive.readonly, full indexing), used under the
     //   OAuth consent screen's "Testing" mode with manually added test users (no verification).
     flavorDimensions += "edition"
@@ -64,12 +66,12 @@ android {
             // applicationId stays "me.fulltxt.app"
             buildConfigField("boolean", "DRIVE_ENABLED", "false")
         }
-        // aptoide: public build for the Aptoide store, WITHOUT Google Drive. Own applicationId
-        // because the APK is signed with the upload key (Aptoide has no Play App Signing), so
-        // it cannot update a Play install. MSAL redirect hash: see src/aptoide/res/raw.
-        create("aptoide") {
+        // github: own applicationId because the APK is signed with our own key, so it could not
+        // update a Play install (signed by Google). NEVER change the id or the key: installed
+        // apps would stop receiving updates. MSAL redirect hash: see src/github/res/raw.
+        create("github") {
             dimension = "edition"
-            applicationIdSuffix = ".aptoide"
+            applicationId = "me.fulltxt.android"
             buildConfigField("boolean", "DRIVE_ENABLED", "false")
         }
         create("dev") {

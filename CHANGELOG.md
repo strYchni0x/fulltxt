@@ -5,6 +5,14 @@ Alle nennenswerten Änderungen an FullTXT werden in dieser Datei dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.4.1] – 2027-01-02
+
+### Neu
+- **FullTXT gibt es jetzt zusätzlich zu Google Play als APK über GitHub und Obtainium.** Sie hat denselben Funktionsumfang, aber eine eigene Paket-ID (`me.fulltxt.android`) und lässt sich neben der Play-Version installieren. Beim Wechsel lässt sich der Index per Backup übernehmen, die Konten müssen neu verbunden werden.
+
+### Entfernt
+- Die nie veröffentlichte Aptoide-Variante.
+
 ## [1.4.0] – 2026-12-27
 
 ### Neu

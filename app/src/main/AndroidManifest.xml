@@ -40,10 +40,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <!-- Host must equal the applicationId so the redirect works for every
-                     flavor (me.fulltxt.app / .dev / .aptoide). The signature hash in
+                     flavor (me.fulltxt.android / .app / .app.dev). The signature hash in
                      the path depends on the signing key and is set per-variant in the
                      msal_config.json source sets (playstore = Google Play App Signing,
-                     dev + aptoide = upload key, *Debug = debug keystore). -->
+                     github + dev = own key, *Debug = debug keystore). -->
                 <data
                     android:host="${applicationId}"
                     android:scheme="msauth" />

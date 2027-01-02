@@ -1,0 +1,2 @@
+New in 1.4.1:
+• In addition to Google Play, FullTXT is now available as an APK via GitHub and Obtainium
